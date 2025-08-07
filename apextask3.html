@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced Styling and JavaScript</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      margin: 0;
+      background-color: #f4f4f4;
+    }
+
+    h1, h2 {
+      color: #02686c;
+    }
+
+    .section {
+      margin-bottom: 40px;
+      padding: 20px;
+      background-color: white;
+      border-radius: 10px;
+    }
+
+    /* Responsive Styling */
+    @media (max-width: 768px) {
+      body {
+        background-color: #e0f7fa;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+    }
+
+    /* Carousel Styling */
+    #carousel {
+      width: 300px;
+      height: 200px;
+      margin: auto;
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+
+    #carousel img {
+      width: 100%;
+      height: 100%;
+      display: none;
+      object-fit: cover;
+    }
+
+    #carousel img.active {
+      display: block;
+    }
+
+    /* Quiz Styling */
+    .quiz-container {
+      max-width: 400px;
+      margin: auto;
+    }
+
+    .quiz-container label {
+      display: block;
+      margin: 10px 0;
+    }
+
+    .joke-box {
+      background: #e0f2f1;
+      padding: 15px;
+      border-radius: 5px;
+      margin-top: 10px;
+    }
+
+    button {
+      background-color: #02686c;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #014d4f;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Advanced Styling and JavaScript</h1>
+
+  <!-- Section 1: Responsive Design -->
+  <div class="section">
+    <h2>1. Responsive Design Using Media Queries</h2>
+    <p>Resize this window to see background and font size change on mobile screen width.</p>
+  </div>
+
+  <!-- Section 2: Interactive Quiz and Carousel -->
+  <div class="section">
+    <h2>2. Interactive Quiz</h2>
+    <div class="quiz-container">
+      <p>Q: What does CSS stand for?</p>
+      <label><input type="radio" name="q1" value="a"> Creative Style Sheets</label>
+      <label><input type="radio" name="q1" value="b"> Cascading Style Sheets</label>
+      <label><input type="radio" name="q1" value="c"> Colorful Style Sheets</label>
+      <button onclick="checkQuiz()">Submit</button>
+      <p id="quiz-result"></p>
+    </div>
+    <br>
+    <h2>Image Carousel</h2>
+    <div id="carousel">
+      <img src="https://placekitten.com/300/200" class="active" alt="Image 1">
+      <img src="https://placebear.com/300/200" alt="Image 2">
+      <img src="https://placehold.co/300x200" alt="Image 3">
+    </div>
+  </div>
+
+  <!-- Section 3: Fetch API -->
+  <div class="section">
+    <h2>3. Fetch Data from API</h2>
+    <button onclick="fetchJoke()">Get a Random Joke</button>
+    <div class="joke-box" id="jokeBox"></div>
+  </div>
+  <script>
+    // Quiz logic
+    function checkQuiz() {
+      const selected = document.querySelector('input[name="q1"]:checked');
+      const result = document.getElementById('quiz-result');
+      if (!selected) {
+        result.textContent = "Please select an answer!";
+        result.style.color = 'red';
+      } else if (selected.value === 'b') {
+        result.textContent = "Correct! ✅";
+        result.style.color = 'green';
+      } else {
+        result.textContent = "Wrong answer. ❌ Try again!";
+        result.style.color = 'red';
+      }
+    }
+  
+    // Carousel logic
+    let current = 0;
+    const images = document.querySelectorAll('#carousel img');
+  
+    setInterval(() => {
+      images[current].classList.remove('active');
+      current = (current + 1) % images.length;
+      images[current].classList.add('active');
+    }, 2000);
+  
+    // Fetch API logic
+    function fetchJoke() {
+      fetch('https://official-joke-api.appspot.com/random_joke')
+        .then(res => res.json())
+        .then(data => {
+          const jokeBox = document.getElementById('jokeBox');
+          jokeBox.innerHTML = `<strong>${data.setup}</strong><br>${data.punchline}`;
+        })
+        .catch(() => {
+          document.getElementById('jokeBox').textContent = "Failed to load joke.";
+        });
+    }
+  </script>
+</body>
+</html>
